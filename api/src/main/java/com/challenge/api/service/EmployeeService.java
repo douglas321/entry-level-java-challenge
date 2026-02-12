@@ -1,6 +1,8 @@
 package com.challenge.api.service;
 
+import com.challenge.api.dto.CreateEmployeeRequest;
 import com.challenge.api.model.Employee;
+import com.challenge.api.model.EmployeeImpl;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,7 +29,9 @@ public class EmployeeService {
         return employee;
     }
 
-    public Employee createEmployee(Employee employee) {
+    public Employee createEmployee(CreateEmployeeRequest request) {
+        EmployeeImpl employee = new EmployeeImpl();
+        mapToEmployee(employee, request);
         validateEmployee(employee);
         employee.setUuid(UUID.randomUUID());
         employeeMap.put(employee.getUuid(), employee);
@@ -35,15 +39,27 @@ public class EmployeeService {
     }
 
     private void validateEmployee(Employee employee) {
-        if (employee.getFirstName() == null ||
-                employee.getLastName() == null ||
-                employee.getFullName() == null ||
-                employee.getSalary() == null ||
-                employee.getAge() == null ||
-                employee.getJobTitle() == null ||
-                employee.getEmail() == null ||
-                employee.getContractHireDate() == null) {
+        if (employee.getFirstName() == null
+                || employee.getLastName() == null
+                || employee.getFullName() == null
+                || employee.getSalary() == null
+                || employee.getAge() == null
+                || employee.getJobTitle() == null
+                || employee.getEmail() == null
+                || employee.getContractHireDate() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing required fields");
         }
+    }
+
+    private void mapToEmployee(Employee employee, CreateEmployeeRequest request) {
+        employee.setFirstName(request.getFirstName());
+        employee.setLastName(request.getLastName());
+        employee.setFullName(request.getFullName());
+        employee.setSalary(request.getSalary());
+        employee.setAge(request.getAge());
+        employee.setJobTitle(request.getJobTitle());
+        employee.setEmail(request.getEmail());
+        employee.setContractHireDate(request.getContractHireDate());
+        employee.setContractTerminationDate(request.getContractTerminationDate());
     }
 }

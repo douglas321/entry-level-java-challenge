@@ -1,7 +1,7 @@
 package com.challenge.api.controller;
 
+import com.challenge.api.dto.CreateEmployeeRequest;
 import com.challenge.api.model.Employee;
-import com.challenge.api.model.EmployeeImpl;
 import com.challenge.api.service.EmployeeService;
 import java.util.List;
 import java.util.UUID;
@@ -48,8 +48,7 @@ public class EmployeeController {
      * @implNote Need not be concerned with an actual persistence layer.
      */
     @PostMapping("/createEmployee")
-    public Employee createEmployee(@RequestBody EmployeeImpl employee) {
-        // TODO add validation
+    public Employee createEmployee(@RequestBody CreateEmployeeRequest employee) {
         return employeeService.createEmployee(employee);
     }
 }

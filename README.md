@@ -1,3 +1,7 @@
+With the task asking for a protected and secure API I added very basic authorization.
+The API is accessed with a Basic Auth header with the username: user and Password generated at startup (in console logs).
+In a production environment this would need obviously need to use OAuth, JWT tokens, or a more secure method.
+
 # ReliaQuest's Entry-Level Java Challenge
 
 Please keep the following in mind while working on this challenge:
